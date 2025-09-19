@@ -8,6 +8,9 @@ import Navbar from "./components/Navbar";
 import Landing from "./components/Landing";
 import Auth from "./components/Auth";
 import FarmerDashboard from "./components/FarmerDashboard";
+import WeatherDashboard from "./components/WeatherDashboard";
+import WeatherAPISetup from "./components/WeatherAPISetup";
+import FirebaseSetup from "./components/FirebaseSetup";
 
 // Context
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -30,6 +33,9 @@ const AppContent: React.FC = () => {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/auth" element={user ? <Navigate to="/dashboard" /> : <Auth />} />
+        <Route path="/weather" element={<WeatherDashboard />} />
+        <Route path="/weather-setup" element={<WeatherAPISetup />} />
+        <Route path="/firebase-setup" element={<FirebaseSetup />} />
         <Route 
           path="/dashboard" 
           element={

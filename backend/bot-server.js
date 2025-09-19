@@ -23,13 +23,20 @@ app.use(express.json());
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
+// Import weather routes
+const weatherRoutes = require('./routes/weather');
+
 // Test route
 app.get('/api/test', (req, res) => {
   res.json({ 
     message: 'Backend is working!',
-    geminiConfigured: !!process.env.GEMINI_API_KEY
+    geminiConfigured: !!process.env.GEMINI_API_KEY,
+    weatherApiConfigured: !!process.env.WEATHER_API_KEY
   });
 });
+
+// Weather routes
+app.use('/api/weather', weatherRoutes);
 
 // Chat endpoint
 app.post('/api/chatbot/ask', async (req, res) => {
@@ -216,7 +223,9 @@ app.listen(PORT, () => {
   console.log(`🚀 Krishi Officer Bot Server running on port ${PORT}`);
   console.log(`🌐 Frontend URL: http://localhost:3001`);
   console.log(`🤖 Bot Health: http://localhost:${PORT}/api/chatbot/health`);
+  console.log(`🌤️  Weather API: http://localhost:${PORT}/api/weather/current`);
   console.log(`🔑 Gemini API Configured: ${!!process.env.GEMINI_API_KEY}`);
+  console.log(`🌡️  Weather API Configured: ${!!process.env.WEATHER_API_KEY}`);
 });
 
 module.exports = app;

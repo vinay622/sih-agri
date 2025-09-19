@@ -33,6 +33,7 @@ const Navbar: React.FC = () => {
   const primaryNavItems = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
+    { name: 'Weather', href: '/weather', isRoute: true },
     { name: 'Success Stories', href: '#success-stories' },
     { name: 'Smart Tools', href: '#smart-tools' },
   ];
@@ -62,13 +63,23 @@ const Navbar: React.FC = () => {
           <div className="hidden lg:flex items-center">
             <div className="flex items-center space-x-6 overflow-x-auto scrollbar-hide">
               {primaryNavItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href.slice(1))}
-                  className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-raleway font-medium transition-colors duration-200 whitespace-nowrap"
-                >
-                  {item.name}
-                </button>
+                item.isRoute ? (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-raleway font-medium transition-colors duration-200 whitespace-nowrap"
+                  >
+                    {item.name}
+                  </Link>
+                ) : (
+                  <button
+                    key={item.name}
+                    onClick={() => scrollToSection(item.href.slice(1))}
+                    className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-raleway font-medium transition-colors duration-200 whitespace-nowrap"
+                  >
+                    {item.name}
+                  </button>
+                )
               ))}
             </div>
           </div>
@@ -124,13 +135,24 @@ const Navbar: React.FC = () => {
         >
           <div className="px-2 pt-2 pb-3 space-y-1">
             {allNavItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.href.slice(1))}
-                className="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-md transition-colors duration-200"
-              >
-                {item.name}
-              </button>
+              item.isRoute ? (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="block px-3 py-2 text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-md transition-colors duration-200"
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.href.slice(1))}
+                  className="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-md transition-colors duration-200"
+                >
+                  {item.name}
+                </button>
+              )
             ))}
             {user ? (
               <>
